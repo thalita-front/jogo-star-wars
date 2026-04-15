@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Force Runner — Star Wars Fan Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══ FUNDO: estrelas animadas (canvas global) ═══ -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- ═══ TELA INICIAL ═══ -->
+  <div id="screen-start" class="screen active">
+    <div class="crawl-line"></div>
+    <div class="title-block">
+      <p class="episode-label">UM JOGO FAN-MADE · STAR WARS UNIVERSE</p>
+      <h1 class="game-title">FORCE<br><span class="title-runner">RUNNER</span></h1>
+      <p class="game-sub">"Que a Força esteja com você, Padawan."</p>
+    </div>
+
+    <div class="legend-grid">
+      <div class="legend-item">
+        <div class="legend-icon crystal-icon"></div>
+        <div><strong>Cristal Kyber</strong><br>+10 pontos</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon medkit-icon"></div>
+        <div><strong>Holocron</strong><br>+1 vida extra</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon blaster-icon"></div>
+        <div><strong>Blaster</strong><br>−1 vida</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon bolt-icon"></div>
+        <div><strong>Raio Sith</strong><br>−2 vidas</div>
+      </div>
+    </div>
+
+    <p class="controls-hint">
+      <kbd>←</kbd> <kbd>→</kbd> Mover &nbsp;&nbsp;
+      <kbd>ESPAÇO</kbd> Bloquear com sabre
+    </p>
+
+    <button class="btn-main" id="btn-start">⚔ INICIAR MISSÃO</button>
+    <p class="author-tag">Projeto de portfólio · por <strong>Thalita Vitória</strong></p>
+  </div>
+
+  <!-- ═══ TELA DE JOGO ═══ -->
+  <div id="screen-game" class="screen">
+    <!-- HUD superior -->
+    <div id="hud">
+      <div class="hud-block">
+        <span class="hud-label">PONTOS</span>
+        <span class="hud-value" id="score-display">0</span>
+      </div>
+      <div class="hud-center">
+        <span class="hud-label">NÍVEL</span>
+        <span class="hud-value" id="level-display">1</span>
+      </div>
+      <div class="hud-block hud-right">
+        <span class="hud-label">VIDAS</span>
+        <span class="hud-value" id="lives-display">♥ ♥ ♥</span>
+      </div>
+    </div>
+
+    <!-- Canvas do jogo -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Banner de nível -->
+    <div id="level-banner" class="level-banner hidden">
+      NÍVEL <span id="level-num">2</span>
+    </div>
+
+    <!-- Indicador de bloqueio com sabre -->
+    <div id="block-indicator" class="block-indicator hidden">⚔ BLOQUEADO!</div>
+  </div>
+
+  <!-- ═══ TELA DE GAME OVER ═══ -->
+  <div id="screen-gameover" class="screen">
+    <div class="go-inner">
+      <p class="go-episode">— FIM DA MISSÃO —</p>
+      <h2 class="go-title">GAME OVER</h2>
+      <div class="go-scores">
+        <div class="go-score-row">
+          <span class="go-score-label">Pontuação</span>
+          <span class="go-score-val" id="final-score">0</span>
+        </div>
+        <div class="go-score-row">
+          <span class="go-score-label">Recorde</span>
+          <span class="go-score-val gold" id="best-score">0</span>
+        </div>
+      </div>
+      <div class="go-buttons">
+        <button class="btn-main" id="btn-restart">↩ TENTAR NOVAMENTE</button>
+        <button class="btn-sec" id="btn-menu">MENU PRINCIPAL</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

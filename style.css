@@ -1,0 +1,390 @@
+/* =====================================================
+   FORCE RUNNER — style.css
+   Tema: Space Opera / Neon Dark
+   Fonte: Orbitron (display) + Share Tech Mono (HUD)
+   ===================================================== */
+
+/* ─── VARIÁVEIS ─── */
+:root {
+  --saber-blue:   #00d4ff;
+  --saber-red:    #ff2244;
+  --saber-yellow: #ffe81f;   /* cor Star Wars canônica */
+  --neon-green:   #39ff90;
+  --dark-space:   #04060f;
+  --dark-surface: #080d1a;
+  --hud-bg:       rgba(4, 12, 30, 0.88);
+  --text-dim:     #4a6a8a;
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono:    'Share Tech Mono', monospace;
+}
+
+/* ─── RESET E BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--dark-space);
+  color: #e0eeff;
+  font-family: var(--font-mono);
+}
+
+/* ─── CANVAS DE ESTRELAS (fundo global) ─── */
+#stars-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ─── TELAS ─── */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.screen.active { display: flex; }
+
+
+/* ══════════════════════════════════
+   TELA INICIAL
+══════════════════════════════════ */
+#screen-start {
+  gap: 28px;
+  padding: 24px;
+}
+
+.crawl-line {
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--saber-yellow));
+  margin-bottom: -10px;
+}
+
+/* Bloco de título */
+.title-block { text-align: center; }
+
+.episode-label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.game-title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 10vw, 88px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow:
+    0 0 20px var(--saber-yellow),
+    0 0 60px rgba(255, 232, 31, 0.3);
+}
+
+.title-runner {
+  color: var(--saber-yellow);
+  display: block;
+}
+
+.game-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 12px;
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+/* Grade de legenda */
+.legend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 16px 24px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #8aaabb;
+}
+
+.legend-item strong {
+  display: block;
+  color: #cce4ff;
+  margin-bottom: 2px;
+}
+
+/* Ícones CSS das legendas */
+.legend-icon {
+  width: 24px; height: 24px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.crystal-icon {
+  background: var(--saber-blue);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow: 0 0 10px var(--saber-blue);
+}
+.medkit-icon {
+  background: var(--neon-green);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--neon-green);
+}
+.blaster-icon {
+  background: var(--saber-red);
+  border-radius: 3px;
+  box-shadow: 0 0 10px var(--saber-red);
+}
+.bolt-icon {
+  background: #cc44ff;
+  clip-path: polygon(40% 0%, 100% 40%, 60% 40%, 100% 100%, 0% 55%, 40% 55%);
+  box-shadow: 0 0 10px #cc44ff;
+}
+
+/* Dica de controles */
+.controls-hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+kbd {
+  display: inline-block;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #ccd;
+}
+
+.author-tag {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+.author-tag strong { color: var(--saber-yellow); }
+
+/* ─── BOTÕES ─── */
+.btn-main {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--dark-space);
+  background: var(--saber-yellow);
+  border: none;
+  border-radius: 6px;
+  padding: 14px 40px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 0 20px rgba(255,232,31,0.4);
+  text-transform: uppercase;
+}
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(255,232,31,0.7);
+}
+.btn-main:active { transform: scale(0.97); }
+
+.btn-sec {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 10px 28px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  text-transform: uppercase;
+}
+.btn-sec:hover {
+  color: #e0eeff;
+  border-color: rgba(255,255,255,0.3);
+}
+
+
+/* ══════════════════════════════════
+   TELA DE JOGO
+══════════════════════════════════ */
+#screen-game {
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+/* HUD */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--hud-bg);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  padding: 8px 20px;
+  z-index: 20;
+  flex-shrink: 0;
+  backdrop-filter: blur(6px);
+}
+
+.hud-block { display: flex; flex-direction: column; align-items: flex-start; }
+.hud-center { display: flex; flex-direction: column; align-items: center; }
+.hud-right { align-items: flex-end; }
+
+.hud-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.hud-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--saber-yellow);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 10px rgba(255,232,31,0.5);
+}
+
+/* Canvas */
+#game-canvas {
+  flex: 1;
+  display: block;
+  width: 100%;
+}
+
+/* Banner de nível */
+.level-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 8vw, 64px);
+  font-weight: 900;
+  color: var(--saber-yellow);
+  text-shadow: 0 0 30px var(--saber-yellow), 0 0 80px rgba(255,232,31,0.4);
+  letter-spacing: 0.1em;
+  z-index: 30;
+  pointer-events: none;
+  animation: bannerPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.level-banner.hidden { display: none; }
+
+@keyframes bannerPop {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Indicador de bloqueio */
+.block-indicator {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--saber-blue);
+  text-shadow: 0 0 20px var(--saber-blue);
+  z-index: 30;
+  pointer-events: none;
+  animation: fadeUp 0.6s ease forwards;
+}
+.block-indicator.hidden { display: none; }
+
+@keyframes fadeUp {
+  from { opacity: 1; transform: translateX(-50%) translateY(0); }
+  to   { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+
+/* ══════════════════════════════════
+   TELA DE GAME OVER
+══════════════════════════════════ */
+#screen-gameover { gap: 0; }
+
+.go-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: rgba(4,6,15,0.92);
+  border: 1px solid rgba(255,34,68,0.3);
+  border-radius: 16px;
+  padding: 48px 56px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 60px rgba(255,34,68,0.15), inset 0 0 40px rgba(255,34,68,0.04);
+  animation: goAppear 0.5s ease;
+}
+
+@keyframes goAppear {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.go-episode {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--saber-red);
+  text-transform: uppercase;
+}
+
+.go-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 10vw, 72px);
+  font-weight: 900;
+  color: var(--saber-red);
+  text-shadow: 0 0 30px var(--saber-red), 0 0 80px rgba(255,34,68,0.3);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.go-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 16px 24px;
+}
+
+.go-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.go-score-label { color: var(--text-dim); letter-spacing: 0.08em; }
+.go-score-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+.go-score-val.gold {
+  color: var(--saber-yellow);
+  text-shadow: 0 0 12px rgba(255,232,31,0.5);
+}
+
+.go-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.go-buttons .btn-main,
+.go-buttons .btn-sec { width: 100%; }
